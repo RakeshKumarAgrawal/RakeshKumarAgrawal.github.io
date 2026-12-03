@@ -1,0 +1,44 @@
+name: Research Profile Sync
+
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: research-profile-sync
+  cancel-in-progress: false
+
+jobs:
+  synchronize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run research profile synchronization
+        env:
+          RESEARCH_SYNC_OUTPUT_DIR: ${{ runner.temp }}/research-sync
+        run: npm run research-sync
+
+      - name: Upload research sync reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: research-profile-sync-${{ github.run_id }}
+          path: ${{ runner.temp }}/research-sync/
+          if-no-files-found: error
+          retention-days: 30
