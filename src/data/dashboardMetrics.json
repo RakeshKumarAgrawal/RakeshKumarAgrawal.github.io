@@ -9,35 +9,8 @@
     "title": "Research & Professional Impact",
     "description": "A consolidated view of my research, engineering, professional leadership, open science contributions, and technical accomplishments."
   },
-  "researchMetrics": {
-    "works": null,
-    "citations": null,
-    "downloads": null
-  },
   "trendWindowLabel": "Contribution distribution",
   "metrics": [
-    {
-      "id": "datacite-works",
-      "title": "Research Works",
-      "value": null,
-      "description": "Current DataCite count unavailable; the July 22, 2026 snapshot is no longer presented as current.",
-      "icon": "book",
-      "route": "/open-science",
-      "category": "Research Metrics",
-      "lastUpdated": "2026-07-22",
-      "source": "dataciteWorks"
-    },
-    {
-      "id": "datacite-citations",
-      "title": "Citations",
-      "value": null,
-      "description": "Current DataCite count unavailable; the July 22, 2026 snapshot is no longer presented as current.",
-      "icon": "quote",
-      "route": "/open-science",
-      "category": "Research Metrics",
-      "lastUpdated": "2026-07-22",
-      "source": "dataciteCitations"
-    },
     {
       "id": "scholarly-profiles",
       "title": "Scholarly Profiles",
@@ -45,22 +18,11 @@
       "icon": "check-circle",
       "route": "/open-science",
       "category": "Research Metrics",
-      "lastUpdated": "2026-08-01",
+      "lastUpdated": null,
       "source": "scholarlyProfiles",
       "display": "verified-platform-list",
       "footer": "Updated automatically from verified scholarly sources.",
       "actionLabel": "Explore Research Profiles"
-    },
-    {
-      "id": "datacite-downloads",
-      "title": "Downloads",
-      "value": null,
-      "description": "Current DataCite count unavailable; the July 22, 2026 snapshot is no longer presented as current.",
-      "icon": "download",
-      "route": "/open-science",
-      "category": "Research Metrics",
-      "lastUpdated": "2026-07-22",
-      "source": "dataciteDownloads"
     },
     {
       "id": "total-publications",
@@ -94,7 +56,7 @@
       "icon": "rocket",
       "route": "/projects",
       "category": "Research Outputs",
-      "lastUpdated": "2026-07-22",
+      "lastUpdated": null,
       "source": "researchProjects",
       "breakdown": [
         "Enterprise AI",
@@ -111,7 +73,7 @@
       "icon": "layers",
       "route": "/original-contributions",
       "category": "Research Outputs",
-      "lastUpdated": "2026-07-22",
+      "lastUpdated": null,
       "source": "originalContributions",
       "breakdown": [
         "Enterprise Digital Brain",
@@ -133,7 +95,7 @@
       "icon": "network",
       "route": "/frameworks",
       "category": "Research Outputs",
-      "lastUpdated": "2026-07-22",
+      "lastUpdated": null,
       "source": "frameworks"
     },
     {
@@ -144,7 +106,7 @@
       "icon": "database",
       "route": "/datasets",
       "category": "Research Outputs",
-      "lastUpdated": "2026-07-22",
+      "lastUpdated": null,
       "source": "researchDatasets"
     },
     {
@@ -156,7 +118,7 @@
       "icon": "github",
       "route": "/github",
       "category": "Open Science",
-      "lastUpdated": "2026-07-22",
+      "lastUpdated": null,
       "breakdown": [
         "Public repositories",
         "Featured repositories"
@@ -170,7 +132,7 @@
       "icon": "users",
       "route": "/professional-service",
       "category": "Professional Metrics",
-      "lastUpdated": "2026-07-22",
+      "lastUpdated": null,
       "source": "professionalMemberships",
       "breakdown": [
         "IEEE Senior Member",
@@ -186,7 +148,7 @@
       "icon": "check-circle",
       "route": "/professional-service",
       "category": "Professional Metrics",
-      "lastUpdated": "2026-07-22",
+      "lastUpdated": null,
       "source": "peerReviewActivities",
       "breakdown": [
         "Journals",
@@ -202,7 +164,7 @@
       "icon": "pen-square",
       "route": "/professional-service",
       "category": "Professional Metrics",
-      "lastUpdated": "2026-07-22",
+      "lastUpdated": null,
       "source": "editorialActivities"
     },
     {
@@ -213,7 +175,7 @@
       "icon": "file-text",
       "route": "/publications",
       "category": "Research Outputs",
-      "lastUpdated": "2026-07-22",
+      "lastUpdated": null,
       "source": "technicalArticles",
       "breakdown": [
         "Professional Articles"
@@ -227,7 +189,7 @@
       "icon": "newspaper",
       "route": "/publications",
       "category": "Research Outputs",
-      "lastUpdated": "2026-07-22",
+      "lastUpdated": null,
       "source": "newsletterEditions",
       "breakdown": [
         "Newsletter Editions"
@@ -241,7 +203,7 @@
       "icon": "award",
       "route": "/about",
       "category": "Professional Metrics",
-      "lastUpdated": "2026-07-22",
+      "lastUpdated": null,
       "source": "professionalCertifications",
       "breakdown": [
         "Cloud",
@@ -258,7 +220,7 @@
       "icon": "globe",
       "route": "/open-science",
       "category": "Open Science",
-      "lastUpdated": "2026-07-22",
+      "lastUpdated": null,
       "source": "openScienceProfiles",
       "breakdown": [
         "GitHub",

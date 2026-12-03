@@ -4,7 +4,6 @@ import {
   BookOpen,
   CheckCircle2,
   Database,
-  Download,
   FileText,
   FolderGit2,
   Globe2,
@@ -32,7 +31,6 @@ const iconMap = {
   book: BookOpen,
   "check-circle": CheckCircle2,
   database: Database,
-  download: Download,
   "file-text": FileText,
   github: FolderGit2,
   globe: Globe2,
@@ -47,6 +45,7 @@ const iconMap = {
 
 export default function DashboardCard({ metric }: DashboardCardProps) {
   const Icon = iconMap[metric.icon as keyof typeof iconMap] ?? Layers3;
+  const footerLabel = metric.footer ?? (metric.lastUpdated ? `Updated ${metric.lastUpdated}` : null);
 
   const progressItems = metric.breakdown.slice(0, 3);
   const maxProgress = Math.max(...progressItems.map((item) => item.value), 1);
@@ -101,10 +100,14 @@ export default function DashboardCard({ metric }: DashboardCardProps) {
         </div>
       ) : null}
 
-      <div className={metric.display === "verified-platform-list" ? "flex flex-col items-start gap-3" : "flex items-center justify-between"}>
-        <p className="text-xs uppercase tracking-[0.18em] text-muted">
-          {metric.footer ?? `Updated ${metric.lastUpdated}`}
-        </p>
+      <div
+        className={
+          metric.display === "verified-platform-list"
+            ? "flex flex-col items-start gap-3"
+            : `flex items-center ${footerLabel ? "justify-between" : "justify-end"}`
+        }
+      >
+        {footerLabel ? <p className="text-xs uppercase tracking-[0.18em] text-muted">{footerLabel}</p> : null}
         <Link
           href={metric.route}
           className={`inline-flex rounded-full border border-border/80 bg-white/5 px-4 py-2 text-sm font-medium text-foreground transition hover:border-primary/40 hover:bg-white/10 ${
