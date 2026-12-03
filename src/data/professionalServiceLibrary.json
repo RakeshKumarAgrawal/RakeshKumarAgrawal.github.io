@@ -17,8 +17,8 @@
     },
     {
       "label": "Public Peer Reviews",
-      "value": "9",
-      "description": "Public ORCID peer review records available at aggregate level."
+      "value": "103",
+      "description": "Verified reviews of 103 manuscripts, reported by the dated Web of Science CV."
     },
     {
       "label": "Timeline Milestones",
@@ -119,6 +119,30 @@
     }
   ],
   "timelineEntries": [
+    {
+      "id": "ieee-member-spotlight-2026",
+      "title": "IEEE Computer Society Member Spotlight",
+      "category": "IEEE Activities",
+      "date": "2026-11-24",
+      "status": "Published",
+      "summary": "Featured by the IEEE Computer Society in a professional member spotlight.",
+      "details": [
+        "Member Spotlight: Rakesh Kumar Agrawal, Senior IT Consultant.",
+        "The IEEE Computer Society original feature is available at computer.org."
+      ]
+    },
+    {
+      "id": "atos-mentorship-2026",
+      "title": "Atos Mentorship Program North America",
+      "category": "Mentoring",
+      "date": "2026-11-01",
+      "status": "Completed",
+      "summary": "Certificate of participation in the 2026 Atos Mentorship Program North America.",
+      "details": [
+        "Issued to Rakesh Agrawal in November 2026.",
+        "Signed by Michael Grunberg, CEO, Atos North America, and Jelena Lisac, Head of HR, Atos North America."
+      ]
+    },
     {
       "id": "iete-fellow-2026",
       "title": "IETE Fellow Standing",

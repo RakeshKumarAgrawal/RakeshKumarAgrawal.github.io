@@ -11,6 +11,8 @@ export type PublicationCategory =
   | "White Papers"
   | "Technical Reports"
   | "Professional Articles"
+  | "Professional Recognition"
+  | "Enterprise AI Security"
   | "Newsletter Editions";
 
 export type PublicationStatus = "Published" | "Accepted" | "Under Review" | "Preprint" | "Manuscript";
@@ -42,7 +44,7 @@ type PublicationRecord = {
     journalName: string;
     publisher: string;
     volume: number;
-    issue: number;
+    issue?: number;
     articleNumber?: string;
     issueTitle?: string;
   };

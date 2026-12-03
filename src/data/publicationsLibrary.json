@@ -11,6 +11,7 @@
     "White Papers",
     "Technical Reports",
     "Professional Articles",
+    "Professional Recognition",
     "Enterprise AI Security",
     "Newsletter Editions"
   ],
@@ -24,6 +25,82 @@
     { "value": "status", "label": "Status" }
   ],
   "publications": [
+    {
+      "slug": "governed-cognitive-enterprises-gcea",
+      "title": "A reference architecture for governed cognitive enterprises combining knowledge memory and decision intelligence with agentic AI under continuous assurance",
+      "category": "Journal Articles",
+      "status": "Published",
+      "abstract": "This conceptual paper proposes the Governed Cognitive Enterprise Architecture (GCEA), integrating six architectural layers, a Human Accountability Boundary, an operational lifecycle, and the Cognitive Enterprise Readiness Index. It presents a reference architecture for governed cognitive enterprises rather than reporting an empirically validated enterprise deployment.",
+      "authors": [
+        "Rakesh Kumar Agrawal",
+        "Wasim Mohammed Amin Tambe"
+      ],
+      "publication": "Discover Artificial Intelligence, 6, Article 1907 (Springer Nature)",
+      "publicationDate": "2026-11-19",
+      "doi": "10.1007/s44163-026-02719-6",
+      "citation": "Agrawal, R.K.; Tambe, W.M.A. A reference architecture for governed cognitive enterprises combining knowledge memory and decision intelligence with agentic AI under continuous assurance. Discover Artificial Intelligence 2026, 6, 1907. https://doi.org/10.1007/s44163-026-02719-6.",
+      "bibtex": "@article{agrawal2026governedcognitiveenterprise,\n  title={A reference architecture for governed cognitive enterprises combining knowledge memory and decision intelligence with agentic AI under continuous assurance},\n  author={Agrawal, Rakesh Kumar and Tambe, Wasim Mohammed Amin},\n  journal={Discover Artificial Intelligence},\n  year={2026},\n  volume={6},\n  pages={1907},\n  doi={10.1007/s44163-026-02719-6}\n}",
+      "keywords": [
+        "Governed Cognitive Enterprise",
+        "Knowledge Memory",
+        "Decision Intelligence",
+        "Agentic AI",
+        "Continuous Assurance",
+        "Human Accountability"
+      ],
+      "githubRepositoryNames": [],
+      "relatedFrameworkTitles": [],
+      "relatedDatasetTitles": [],
+      "relatedProjectTitles": [],
+      "featured": true,
+      "articleUrl": "https://link.springer.com/article/10.1007/s44163-026-02719-6",
+      "relatedResearchLinks": [
+        { "title": "Enterprise AI Governance", "href": "/research/enterprise-ai-governance" },
+        { "title": "Responsible AI research", "href": "/research/responsible-ai" }
+      ],
+      "scholarlyMetadata": {
+        "journalName": "Discover Artificial Intelligence",
+        "publisher": "Springer Nature",
+        "volume": 6,
+        "articleNumber": "1907"
+      }
+    },
+    {
+      "slug": "bqeb-twin-agent-bench",
+      "title": "BQEB TwinAgentBench: A Reproducibility-First Benchmark for Digital Twins and Multi-Agent AI in Trustworthy Energy Systems",
+      "category": "Journal Articles",
+      "status": "Published",
+      "abstract": "As the fifth module of the BQEB research program, this paper specifies TwinAgentBench with eight benchmark tasks and eleven component metrics for digital twins and multi-agent AI in trustworthy energy systems. It reports a minimal executed pilot covering three tasks; the comprehensive eight-task evaluation at BQEB-Data v1 scale remains future work.",
+      "authors": ["Rakesh Kumar Agrawal"],
+      "publication": "International Journal of Global Innovations and Solutions, 3(11), November 2026",
+      "publicationDate": "2026-11-26",
+      "doi": "10.63412/psd6sm57",
+      "citation": "Agrawal, R.K. (2026). BQEB TwinAgentBench: A Reproducibility-First Benchmark for Digital Twins and Multi-Agent AI in Trustworthy Energy Systems. International Journal of Global Innovations and Solutions, 3(11), November 2026. https://doi.org/10.63412/psd6sm57.",
+      "bibtex": "@article{agrawal2026bqebtwinagentbench,\n  title={BQEB TwinAgentBench: A Reproducibility-First Benchmark for Digital Twins and Multi-Agent AI in Trustworthy Energy Systems},\n  author={Agrawal, Rakesh Kumar},\n  journal={International Journal of Global Innovations and Solutions},\n  year={2026},\n  volume={3},\n  number={11},\n  doi={10.63412/psd6sm57}\n}",
+      "keywords": [
+        "Digital Twins",
+        "Multi-Agent Systems",
+        "Energy AI",
+        "Reproducible Benchmarking",
+        "Trustworthy Energy Systems"
+      ],
+      "githubRepositoryNames": [],
+      "relatedFrameworkTitles": [],
+      "relatedDatasetTitles": [],
+      "relatedProjectTitles": [],
+      "featured": true,
+      "articleUrl": "https://ijgis.org/home/article/view/86",
+      "relatedResearchLinks": [
+        { "title": "BIO-Quantum Energy Brain research program", "href": "/original-contributions" },
+        { "title": "Open Science and research artifacts", "href": "/open-science" }
+      ],
+      "scholarlyMetadata": {
+        "journalName": "International Journal of Global Innovations and Solutions",
+        "publisher": "The New World Foundation",
+        "volume": 3,
+        "issue": 11
+      }
+    },
     {
       "slug": "enterprise-ai-assurance-biomedical-diagnostics",
       "title": "An Enterprise AI Assurance Framework for Biomedical Diagnostics: Integrating a Human Validation Boundary and a Multidimensional Assurance Score into a Lifecycle Governance Model.",
@@ -413,6 +490,50 @@
       "relatedFrameworkTitles": [],
       "relatedDatasetTitles": [],
       "relatedProjectTitles": []
+    },
+    {
+      "slug": "deploying-ai-agents-enterprise-systems-ieee",
+      "title": "Deploying AI Agents in Enterprise Systems",
+      "category": "Professional Articles",
+      "status": "Published",
+      "abstract": "Examines how enterprise AI agents scale operations, automate complex workflows, and fit within high-performance infrastructure.",
+      "authors": ["Rakesh Agrawal"],
+      "publication": "IEEE Computer Society Tech News",
+      "publicationDate": "2026-12-02",
+      "doi": null,
+      "citation": "Agrawal, R. (2026, December 2). Deploying AI Agents in Enterprise Systems. IEEE Computer Society Tech News. https://www.computer.org/publications/tech-news/trends/deploying-ai-agents-enterprise-systems",
+      "bibtex": "@misc{agrawal2026deployingaiaagents, title={Deploying AI Agents in Enterprise Systems}, author={Agrawal, Rakesh Kumar}, year={2026}, howpublished={IEEE Computer Society Tech News}, url={https://www.computer.org/publications/tech-news/trends/deploying-ai-agents-enterprise-systems}}",
+      "keywords": ["Enterprise AI", "AI Agents", "Workflow Automation", "Enterprise Infrastructure"],
+      "githubRepositoryNames": [],
+      "relatedFrameworkTitles": [],
+      "relatedDatasetTitles": [],
+      "relatedProjectTitles": [],
+      "featured": true,
+      "articleUrl": "https://www.computer.org/publications/tech-news/trends/deploying-ai-agents-enterprise-systems",
+      "relatedResearchLinks": [
+        { "title": "Agentic AI research", "href": "/research/agentic-ai" },
+        { "title": "Enterprise AI Governance", "href": "/research/enterprise-ai-governance" }
+      ]
+    },
+    {
+      "slug": "ieee-computer-society-member-spotlight-rakesh-kumar-agrawal",
+      "title": "Member Spotlight: Rakesh Kumar Agrawal, Senior IT Consultant",
+      "category": "Professional Recognition",
+      "status": "Published",
+      "abstract": "An IEEE Computer Society Member Spotlight featuring Rakesh Kumar Agrawal, Senior IT Consultant at Atos North America and an IEEE Senior Member, covering platform engineering, cloud technologies, enterprise transformation, and applied AI.",
+      "authors": ["IEEE Computer Society"],
+      "publication": "IEEE Computer Society",
+      "publicationDate": "2026-11-24",
+      "doi": null,
+      "citation": "IEEE Computer Society. (2026, November 24). Member Spotlight: Rakesh Kumar Agrawal, Senior IT Consultant. https://www.computer.org/publications/tech-news/community-voices/spotlight-rakesh-kumar-agrawal",
+      "bibtex": "@misc{ieee2026rakeshagrawalspotlight, title={Member Spotlight: Rakesh Kumar Agrawal, Senior IT Consultant}, author={{IEEE Computer Society}}, year={2026}, howpublished={IEEE Computer Society Community Voices}, url={https://www.computer.org/publications/tech-news/community-voices/spotlight-rakesh-kumar-agrawal}}",
+      "keywords": ["IEEE Computer Society", "Member Spotlight", "Professional Recognition", "Enterprise Transformation"],
+      "githubRepositoryNames": [],
+      "relatedFrameworkTitles": [],
+      "relatedDatasetTitles": [],
+      "relatedProjectTitles": [],
+      "featured": true,
+      "articleUrl": "https://www.computer.org/publications/tech-news/community-voices/spotlight-rakesh-kumar-agrawal"
     },
     {
       "slug": "beyond-ai-agents-enterprise-ai-control-plane-ieee",

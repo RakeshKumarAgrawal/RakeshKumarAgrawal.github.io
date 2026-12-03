@@ -65,12 +65,12 @@
     {
       "id": "total-publications",
       "title": "Total Publications",
-      "value": 0,
-      "description": "Journal articles, conference papers, book chapters, white papers, and technical reports.",
+      "value": 21,
+      "description": "Web of Science CV snapshot — December 2, 2026.",
       "icon": "book",
       "route": "/publications",
       "category": "Research Outputs",
-      "lastUpdated": "2026-07-22",
+      "lastUpdated": "2026-12-02",
       "source": "researchPublications",
       "breakdown": [
         "Journal Articles",

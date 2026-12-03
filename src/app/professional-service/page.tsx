@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 
 import SectionPageLayout from "@/components/layout/SectionPageLayout";
 import ProfessionalServiceCategoryCard from "@/components/professional-service/ProfessionalServiceCategoryCard";
@@ -41,6 +42,26 @@ export default function ProfessionalServicePage() {
           <ProfessionalServiceStatCard key={stat.label} stat={stat} />
         ))}
       </div>
+
+      <Card className="space-y-5 p-6 sm:p-7">
+        <SectionTitle
+          eyebrow="Mentoring"
+          title="2026 Atos Mentorship Program"
+          description="Certificate of Participation — Mentorship Program North America"
+        />
+        <figure className="overflow-hidden rounded-2xl border border-border/70 bg-surface">
+          <Image
+            src="/images/Rakesh Agrawal.png"
+            alt="Certificate of Participation for Rakesh Agrawal in the 2026 Atos Mentorship Program North America"
+            width={1600}
+            height={1200}
+            className="h-auto w-full"
+          />
+          <figcaption className="px-4 py-3 text-sm text-muted">
+            Atos IT Solutions · Mentorship Program North America · Issued November 2026
+          </figcaption>
+        </figure>
+      </Card>
 
       <div className="grid gap-4 lg:grid-cols-2">
         {professionalServiceCategories.map((category) => (
