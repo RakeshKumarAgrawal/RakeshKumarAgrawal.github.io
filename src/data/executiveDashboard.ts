@@ -1,7 +1,7 @@
 import certificationsData from "@/data/certifications.json";
 import honorsAwardsData from "@/data/honorsAwards.json";
 import { articles } from "@/data/articles";
-import { dashboardResearchMetrics } from "@/data/dashboardMetrics";
+import { googleScholarCitationSnapshot } from "@/data/scholarlyProfiles";
 import { datasets } from "@/data/datasets";
 import { employment } from "@/data/employment";
 import { executiveProfile } from "@/data/executiveProfile";
@@ -26,7 +26,6 @@ import { software } from "@/data/software";
 import { speaking } from "@/data/speaking";
 import { timelineEntries } from "@/data/timelineLibrary";
 import { topmateProfile } from "@/data/profileLinks";
-import { dataciteProfile } from "@/lib/dataciteProfile";
 
 export type ExecutiveFilter =
   | "All"
@@ -139,13 +138,6 @@ const githubRepositoryCount = software.items.length;
 const speakingCount = speaking.items.length;
 const volunteerCount = professionalServiceTimelineEntries.filter((item) => item.category === "Volunteer Activities").length;
 const researchImpactCount = publicationCount + originalContributionCount + frameworkCount + datasetCount + projectCount;
-
-const researchMetricsValue = [
-  dashboardResearchMetrics.works,
-  dashboardResearchMetrics.citations,
-  dashboardResearchMetrics.scholarlyProfiles,
-  dashboardResearchMetrics.downloads,
-].reduce<number>((sum, value) => sum + (value ?? 0), 0);
 
 const rawMetrics: Omit<ExecutiveMetric, "progress">[] = [
   {
@@ -285,10 +277,10 @@ const rawMetrics: Omit<ExecutiveMetric, "progress">[] = [
   },
   {
     id: "research-metrics",
-    title: "Research Metrics",
-    value: researchMetricsValue,
-    description: "Verified scholarly metrics including works, citations, connected research identities, and downloads.",
-    href: "/dashboard",
+    title: "Google Scholar Citations",
+    value: googleScholarCitationSnapshot.metrics.citations.all,
+    description: `All-time citations reported by Google Scholar (snapshot ${googleScholarCitationSnapshot.snapshotDate}).`,
+    href: "/open-science",
     icon: "activity",
     filter: "Research",
   },
@@ -844,8 +836,4 @@ export const executiveSignals = {
   profileLinksCount: socials.items.length,
   enterpriseMission: executiveProfile.researchPhilosophy,
   openIdentityCount: openScienceCards.length,
-  works: dataciteProfile.researchMetrics.works ?? 0,
-  citations: dataciteProfile.researchMetrics.citations ?? 0,
-  scholarlyProfiles: dashboardResearchMetrics.scholarlyProfiles,
-  downloads: dataciteProfile.researchMetrics.downloads ?? 0,
 } as const;

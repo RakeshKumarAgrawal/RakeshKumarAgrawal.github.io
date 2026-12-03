@@ -2,6 +2,8 @@ export const NEWSLETTER_HOME =
   "https://www.linkedin.com/newsletters/enterprise-intelligence-lab-7462839222043828224/";
 export const LATEST_EDITION =
   "https://www.linkedin.com/pulse/enterprise-ai-security-protecting-autonomous-rakesh-agrawal-vgxpc/";
+export const ASSURANCE_EDITION =
+  "https://www.linkedin.com/pulse/enterprise-ai-assurance-building-trustworthy-systems-scale-agrawal-mhdlc/";
 
 export type NewsletterEdition = {
   title: string;
@@ -54,6 +56,60 @@ export const newsletterTopics = [
 
 export const newsletterEditions: NewsletterEdition[] = [
   {
+    title: "Enterprise AI Resilience™: Designing Autonomous Enterprises That Can Recover, Adapt, and Continue Operating",
+    edition: 11,
+    publicationDate: "2026-10-26",
+    summary:
+      "Explores how enterprises can detect disruption, recover from failure, and adapt under changing conditions across autonomous AI systems.",
+    topics: ["Enterprise AI", "Resilience", "Agentic AI", "Recovery"],
+    readingTime: null,
+    linkedinUrl:
+      "https://www.linkedin.com/pulse/enterprise-ai-resilience-designing-autonomous-can-agrawal-phd-mba-zdy3c",
+    featured: true,
+    category: "Enterprise AI Resilience",
+    relatedFrameworks: [],
+    relatedPublications: [],
+    relatedBooks: [],
+    relatedRepositories: [],
+    relatedDatasets: [],
+  },
+  {
+    title: "Enterprise AgentOps™: Operating Autonomous AI Systems at Scale",
+    edition: 10,
+    publicationDate: "2026-09-29",
+    summary:
+      "Covers operationalizing, monitoring, governing, and continuously improving autonomous AI agents in production.",
+    topics: ["Enterprise AgentOps", "AI Agents", "Observability", "Governance"],
+    readingTime: null,
+    linkedinUrl:
+      "https://www.linkedin.com/pulse/enterprise-agentops-operating-autonomous-ai-systems-scale-agrawal-ye9dc",
+    featured: true,
+    category: "Enterprise AgentOps",
+    relatedFrameworks: [],
+    relatedPublications: [],
+    relatedBooks: [],
+    relatedRepositories: [],
+    relatedDatasets: [],
+  },
+  {
+    title: "Enterprise AI-Native Architecture™: Designing the Intelligent Enterprise",
+    edition: 9,
+    publicationDate: "2026-08-31",
+    summary:
+      "Discusses redesigning enterprise platforms, applications, data, and operating models for autonomous AI.",
+    topics: ["Enterprise Architecture", "AI-Native", "Agentic AI"],
+    readingTime: null,
+    linkedinUrl:
+      "https://www.linkedin.com/pulse/enterprise-ai-native-architecture-designing-rakesh-agrawal-rigrc",
+    featured: true,
+    category: "Enterprise Architecture",
+    relatedFrameworks: [],
+    relatedPublications: [],
+    relatedBooks: [],
+    relatedRepositories: [],
+    relatedDatasets: [],
+  },
+  {
     title: "Enterprise AI Security: Protecting the Autonomous AI Enterprise",
     edition: 8,
     publicationDate: "2026-08-03",
@@ -72,7 +128,7 @@ export const newsletterEditions: NewsletterEdition[] = [
       "AI Security Maturity Model",
     ],
     readingTime: null,
-    linkedinUrl: LATEST_EDITION,
+    linkedinUrl: ASSURANCE_EDITION,
     featured: true,
     category: "Enterprise AI Security",
     relatedFrameworks: [

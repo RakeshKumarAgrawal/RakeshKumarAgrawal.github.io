@@ -36,7 +36,7 @@ const latestPublications = [...publicationsLibrary]
   .slice(0, 4);
 
 const featuredContributions = originalContributions.slice(0, 7);
-const highlightMetrics = dashboardMetrics.slice(0, 6);
+const highlightMetrics = dashboardMetrics.filter((metric) => metric.value !== null).slice(0, 6);
 const membershipHighlights = memberships.items.slice(0, 6);
 const githubActivity = software.items;
 

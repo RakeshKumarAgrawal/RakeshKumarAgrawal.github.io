@@ -36,6 +36,7 @@ export type OpenScienceProfile = {
   latestActivityPlaceholder: string;
   relatedPublications: OpenScienceLinkedItem[];
   relatedDatasets: OpenScienceLinkedItem[];
+  citationSnapshot?: (typeof scholarlyProfiles)[number]["citationSnapshot"];
 };
 
 const data = rawOpenScienceProfiles as OpenScienceLibraryRecord;
@@ -64,6 +65,7 @@ export const openScienceProfiles: OpenScienceProfile[] = scholarlyProfiles.map((
   profileUrl: profile.url,
   researchFocus: profile.researchFocus,
   latestActivityPlaceholder: profile.latestActivityPlaceholder,
+  citationSnapshot: profile.citationSnapshot,
   relatedPublications: resolveLinkedByKey(profile.relatedPublicationSlugs, publicationsIndex),
   relatedDatasets: resolveLinkedByTitle(profile.relatedDatasetTitles, datasetsIndex),
 }));

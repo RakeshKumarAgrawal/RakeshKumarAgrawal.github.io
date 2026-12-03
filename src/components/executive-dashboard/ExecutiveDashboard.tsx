@@ -126,12 +126,6 @@ export default function ExecutiveDashboard() {
         />
         <ResearchImpact
           cards={researchImpactCards}
-          metrics={{
-            works: executiveSignals.works,
-            citations: executiveSignals.citations,
-            scholarlyProfiles: executiveSignals.scholarlyProfiles,
-            downloads: executiveSignals.downloads,
-          }}
         />
       </section>
 

@@ -134,8 +134,63 @@ describe("publications library", () => {
     );
   });
 
+  it("includes the Springer governed cognitive enterprise article without empirical-validation claims", () => {
+    const publication = findUniquePublication("governed-cognitive-enterprises-gcea");
+
+    expect(publication).toMatchObject({
+      title:
+        "A reference architecture for governed cognitive enterprises combining knowledge memory and decision intelligence with agentic AI under continuous assurance",
+      authors: ["Rakesh Kumar Agrawal", "Wasim Mohammed Amin Tambe"],
+      category: "Journal Articles",
+      status: "Published",
+      publicationDate: "2026-11-19",
+      doi: "10.1007/s44163-026-02719-6",
+      articleUrl: "https://link.springer.com/article/10.1007/s44163-026-02719-6",
+      scholarlyMetadata: {
+        journalName: "Discover Artificial Intelligence",
+        publisher: "Springer Nature",
+        volume: 6,
+        articleNumber: "1907",
+      },
+    });
+    expect(publication?.abstract).toContain("Human Accountability Boundary");
+    expect(publication?.abstract).toContain("Cognitive Enterprise Readiness Index");
+  });
+
+  it("includes the IJGIS TwinAgentBench pilot with full-scale evaluation left future", () => {
+    const publication = findUniquePublication("bqeb-twin-agent-bench");
+
+    expect(publication).toMatchObject({
+      title:
+        "BQEB TwinAgentBench: A Reproducibility-First Benchmark for Digital Twins and Multi-Agent AI in Trustworthy Energy Systems",
+      authors: ["Rakesh Kumar Agrawal"],
+      category: "Journal Articles",
+      status: "Published",
+      publicationDate: "2026-11-26",
+      doi: "10.63412/psd6sm57",
+      articleUrl: "https://ijgis.org/home/article/view/86",
+      scholarlyMetadata: {
+        journalName: "International Journal of Global Innovations and Solutions",
+        publisher: "The New World Foundation",
+        volume: 3,
+        issue: 11,
+      },
+    });
+    expect(publication?.abstract).toContain("eight benchmark tasks");
+    expect(publication?.abstract).toContain("eleven component metrics");
+    expect(publication?.abstract).toContain("three tasks");
+    expect(publication?.abstract).toContain("remains future work");
+  });
+
   it("includes each IEEE and Medium professional article exactly once with verified metadata", () => {
     const articles = [
+      {
+        title: "Deploying AI Agents in Enterprise Systems",
+        publisher: "IEEE Computer Society Tech News",
+        date: "2026-12-02",
+        url: "https://www.computer.org/publications/tech-news/trends/deploying-ai-agents-enterprise-systems",
+        authors: ["Rakesh Agrawal"],
+      },
       {
         title: "Beyond AI Agents: The Case for an Enterprise AI Control Plane",
         publisher: "IEEE Computer Society Tech News",
@@ -189,7 +244,7 @@ describe("publications library", () => {
         title: article.title,
         category: "Professional Articles",
         status: "Published",
-        authors: ["Rakesh Kumar Agrawal"],
+        authors: "authors" in article ? article.authors : ["Rakesh Kumar Agrawal"],
         publication: article.publisher,
         publicationDate: article.date,
         doi: null,
@@ -209,6 +264,77 @@ describe("publications library", () => {
 
     expect(publicationsLibrary.filter((item) => articles.some((article) => article.title === item.title))).toHaveLength(
       articles.length,
+    );
+  });
+
+  it("includes the IEEE Computer Society Member Spotlight as professional recognition", () => {
+    const publication = findUniquePublication(
+      "ieee-computer-society-member-spotlight-rakesh-kumar-agrawal",
+    );
+
+    expect(publication).toMatchObject({
+      title: "Member Spotlight: Rakesh Kumar Agrawal, Senior IT Consultant",
+      category: "Professional Recognition",
+      status: "Published",
+      publication: "IEEE Computer Society",
+      publicationDate: "2026-11-24",
+      doi: null,
+      articleUrl:
+        "https://www.computer.org/publications/tech-news/community-voices/spotlight-rakesh-kumar-agrawal",
+    });
+  });
+
+  it("includes the verified LinkedIn article and newsletter editions once each", () => {
+    const records = [
+      {
+        slug: "linkedin-modern-tech-hiring-paradox",
+        url: "https://www.linkedin.com/pulse/modern-tech-hiring-paradox-you-need-experience-get-agrawal-phd-mba-bjd3e",
+        category: "Professional Articles",
+        date: "2026-11-19",
+      },
+      {
+        slug: "enterprise-ai-resilience-linkedin-newsletter-edition-11",
+        url: "https://www.linkedin.com/pulse/enterprise-ai-resilience-designing-autonomous-can-agrawal-phd-mba-zdy3c",
+        category: "Newsletter Editions",
+        date: "2026-10-26",
+      },
+      {
+        slug: "enterprise-agentops-linkedin-newsletter-edition-10",
+        url: "https://www.linkedin.com/pulse/enterprise-agentops-operating-autonomous-ai-systems-scale-agrawal-ye9dc",
+        category: "Newsletter Editions",
+        date: "2026-09-29",
+      },
+      {
+        slug: "enterprise-ai-native-architecture-linkedin-newsletter-edition-9",
+        url: "https://www.linkedin.com/pulse/enterprise-ai-native-architecture-designing-rakesh-agrawal-rigrc",
+        category: "Newsletter Editions",
+        date: "2026-08-31",
+      },
+      {
+        slug: "enterprise-ai-assurance-linkedin-newsletter-edition-7",
+        url: "https://www.linkedin.com/pulse/enterprise-ai-assurance-building-trustworthy-systems-scale-agrawal-mhdlc",
+        category: "Newsletter Editions",
+        date: "2026-07-27",
+      },
+      {
+        slug: "enterprise-ai-control-plane-linkedin-newsletter-edition-6",
+        url: "https://www.linkedin.com/pulse/enterprise-ai-control-plane-why-agent-governance-must-rakesh-agrawal-vajcc",
+        category: "Newsletter Editions",
+        date: "2026-07-20",
+      },
+    ];
+
+    for (const record of records) {
+      expect(findUniquePublication(record.slug)).toMatchObject({
+        articleUrl: record.url,
+        category: record.category,
+        publicationDate: record.date,
+        publication: record.category === "Professional Articles" ? "LinkedIn" : expect.stringContaining("Enterprise Intelligence Lab"),
+      });
+    }
+
+    expect(publicationsLibrary.filter((item) => records.some((record) => item.articleUrl === record.url))).toHaveLength(
+      records.length,
     );
   });
 });

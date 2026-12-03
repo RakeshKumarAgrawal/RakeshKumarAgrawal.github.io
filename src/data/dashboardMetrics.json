@@ -10,17 +10,17 @@
     "description": "A consolidated view of my research, engineering, professional leadership, open science contributions, and technical accomplishments."
   },
   "researchMetrics": {
-    "works": 37,
-    "citations": 65,
-    "downloads": 2
+    "works": null,
+    "citations": null,
+    "downloads": null
   },
   "trendWindowLabel": "Contribution distribution",
   "metrics": [
     {
       "id": "datacite-works",
       "title": "Research Works",
-      "value": 0,
-      "description": "Public works indexed in the DataCite Commons profile.",
+      "value": null,
+      "description": "Current DataCite count unavailable; the July 22, 2026 snapshot is no longer presented as current.",
       "icon": "book",
       "route": "/open-science",
       "category": "Research Metrics",
@@ -30,8 +30,8 @@
     {
       "id": "datacite-citations",
       "title": "Citations",
-      "value": 0,
-      "description": "Citation count reported by the public DataCite Commons profile.",
+      "value": null,
+      "description": "Current DataCite count unavailable; the July 22, 2026 snapshot is no longer presented as current.",
       "icon": "quote",
       "route": "/open-science",
       "category": "Research Metrics",
@@ -54,8 +54,8 @@
     {
       "id": "datacite-downloads",
       "title": "Downloads",
-      "value": 0,
-      "description": "Download count reported by the public DataCite Commons profile.",
+      "value": null,
+      "description": "Current DataCite count unavailable; the July 22, 2026 snapshot is no longer presented as current.",
       "icon": "download",
       "route": "/open-science",
       "category": "Research Metrics",
@@ -65,20 +65,26 @@
     {
       "id": "total-publications",
       "title": "Total Publications",
-      "value": 0,
-      "description": "Journal articles, conference papers, book chapters, white papers, and technical reports.",
+      "value": 21,
+      "description": "Web of Science CV snapshot — December 2, 2026. This is a dated source-reported count, not a live total of this library.",
       "icon": "book",
       "route": "/publications",
       "category": "Research Outputs",
-      "lastUpdated": "2026-07-22",
-      "source": "researchPublications",
-      "breakdown": [
-        "Journal Articles",
-        "Conference Papers",
-        "Book Chapters",
-        "White Papers",
-        "Technical Reports"
-      ]
+      "lastUpdated": "2026-12-02",
+      "source": "webOfSciencePublicationsSnapshot",
+      "footer": "Web of Science CV snapshot — December 2, 2026"
+    },
+    {
+      "id": "google-scholar-citations",
+      "title": "Google Scholar Citations",
+      "value": 93,
+      "description": "All-time citations reported by Google Scholar (snapshot December 2, 2026).",
+      "icon": "quote",
+      "route": "/open-science",
+      "category": "Research Metrics",
+      "lastUpdated": "2026-12-02",
+      "source": "googleScholarCitationsSnapshot",
+      "footer": "Google Scholar snapshot — December 2, 2026"
     },
     {
       "id": "total-research-projects",

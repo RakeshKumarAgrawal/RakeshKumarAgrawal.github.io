@@ -7,7 +7,7 @@ export const articles = {
   eyebrow: "Articles",
   title: "LinkedIn Articles",
   description:
-    "LinkedIn is treated as the authoritative public source for article records. No individual public LinkedIn articles are currently included in the verified dataset.",
+    "LinkedIn is the authoritative source for professional article records. Individually verified articles and newsletter editions are catalogued in the publications library; the publicly accessible activity feed is not a complete history.",
   ...withTraceability({
     source: articleSource,
     identifierType: "URL",

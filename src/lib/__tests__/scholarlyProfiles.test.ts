@@ -28,4 +28,41 @@ describe("scholarly profile synchronization", () => {
       synchronizationNames,
     );
   });
+
+  it("keeps the dated Google Scholar metrics separate from unavailable DataCite counts", () => {
+    const scholarProfile = openScienceProfiles.find((profile) => profile.slug === "google-scholar");
+    const citationMetric = dashboardMetrics.find((metric) => metric.id === "google-scholar-citations");
+    const wosMetric = dashboardMetrics.find((metric) => metric.id === "total-publications");
+
+    expect(scholarProfile?.citationSnapshot).toMatchObject({
+      snapshotDate: "2026-12-02",
+      metrics: {
+        citations: { all: 93, since2021: 93 },
+        hIndex: { all: 6, since2021: 6 },
+        i10Index: { all: 6, since2021: 6 },
+      },
+      yearlyCitations: [
+        { year: 2025, count: 11 },
+        { year: 2026, count: 82 },
+      ],
+    });
+    expect(citationMetric).toMatchObject({
+      value: 93,
+      source: "googleScholarCitationsSnapshot",
+      lastUpdated: "2026-12-02",
+    });
+    expect(wosMetric).toMatchObject({
+      value: 21,
+      source: "webOfSciencePublicationsSnapshot",
+      lastUpdated: "2026-12-02",
+    });
+    expect(wosMetric?.breakdown).toEqual([]);
+    expect(dataciteProfile.researchMetrics).toEqual({
+      works: null,
+      citations: null,
+      views: null,
+      downloads: null,
+    });
+    expect(dashboardMetrics.filter((metric) => metric.source.startsWith("datacite")).every((metric) => metric.value === null)).toBe(true);
+  });
 });
