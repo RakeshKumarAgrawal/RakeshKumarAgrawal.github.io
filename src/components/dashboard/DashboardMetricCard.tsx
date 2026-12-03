@@ -64,8 +64,8 @@ export default function DashboardMetricCard({ metric, trendWindowLabel }: Dashbo
 
       <p className="text-sm leading-7 text-muted">{metric.description}</p>
 
-      <div className="space-y-2 rounded-2xl border border-border/70 bg-surface/60 p-3">
-        {metric.display === "verified-platform-list" ? (
+      {metric.display === "verified-platform-list" ? (
+        <div className="space-y-2 rounded-2xl border border-border/70 bg-surface/60 p-3">
           <ul className="grid gap-2 text-xs text-muted sm:grid-cols-2" aria-label={`Verified platforms for ${metric.title}`}>
             {scholarlyProfiles.map((profile) => (
               <li key={profile.id} className="flex items-center gap-2">
@@ -74,17 +74,19 @@ export default function DashboardMetricCard({ metric, trendWindowLabel }: Dashbo
               </li>
             ))}
           </ul>
-        ) : metric.trend.length ? (
-          <>
-            <p className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-muted">{trendWindowLabel}</p>
-            <MiniTrendChart values={metric.trend} />
-          </>
-        ) : (
-          <p className="text-xs text-muted">{metric.footer ?? `Source snapshot: ${metric.lastUpdated}`}</p>
-        )}
-      </div>
+        </div>
+      ) : metric.trend.length ? (
+        <div className="space-y-2 rounded-2xl border border-border/70 bg-surface/60 p-3">
+          <p className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-muted">{trendWindowLabel}</p>
+          <MiniTrendChart values={metric.trend} />
+        </div>
+      ) : null}
 
-      {metric.footer ? <p className="text-xs uppercase tracking-[0.18em] text-muted">{metric.footer}</p> : null}
+      {metric.footer ? (
+        <p className="text-xs uppercase tracking-[0.18em] text-muted">{metric.footer}</p>
+      ) : metric.lastUpdated ? (
+        <p className="text-xs uppercase tracking-[0.18em] text-muted">Source snapshot: {metric.lastUpdated}</p>
+      ) : null}
 
       <Link
         href={metric.href}

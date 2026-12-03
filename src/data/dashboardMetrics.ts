@@ -12,13 +12,9 @@ import { publicationsLibrary } from "./publicationsLibrary";
 import { researchDomains } from "./researchDomains";
 import { scholarlyProfiles } from "./scholarlyProfiles";
 import { software } from "./software";
-import { dataciteProfile } from "@/lib/dataciteProfile";
 
 export type DashboardMetricSource =
-  | "dataciteWorks"
-  | "dataciteCitations"
   | "scholarlyProfiles"
-  | "dataciteDownloads"
   | "webOfSciencePublicationsSnapshot"
   | "googleScholarCitationsSnapshot"
   | "researchPublications"
@@ -70,7 +66,7 @@ type DashboardMetricRecord = {
   icon: string;
   route: string;
   category: DashboardMetricCategory;
-  lastUpdated: string;
+  lastUpdated: string | null;
   source: DashboardMetricSource;
   breakdown?: string[];
   display?: "verified-platform-list";
@@ -88,11 +84,6 @@ type DashboardMetricsRecord = {
     eyebrow: string;
     title: string;
     description: string;
-  };
-  researchMetrics: {
-    works: number | null;
-    citations: number | null;
-    downloads: number | null;
   };
   trendWindowLabel: string;
   metrics: DashboardMetricRecord[];
@@ -113,7 +104,7 @@ export type DashboardMetric = {
   href: string;
   category: DashboardMetricCategory;
   filterGroup: DashboardFilterGroup;
-  lastUpdated: string;
+  lastUpdated: string | null;
   source: DashboardMetricSource;
   breakdown: DashboardMetricBreakdown[];
   trend: number[];
@@ -297,20 +288,8 @@ const computeMetricValue = (metric: DashboardMetricRecord): number | null => {
     return metric.value ?? null;
   }
 
-  if (source === "dataciteWorks") {
-    return dataciteProfile.researchMetrics.works;
-  }
-
-  if (source === "dataciteCitations") {
-    return dataciteProfile.researchMetrics.citations;
-  }
-
   if (source === "scholarlyProfiles") {
     return scholarlyProfiles.length;
-  }
-
-  if (source === "dataciteDownloads") {
-    return dataciteProfile.researchMetrics.downloads;
   }
 
   if (source === "researchPublications") {
@@ -367,10 +346,6 @@ const computeMetricValue = (metric: DashboardMetricRecord): number | null => {
 export const dashboardHomeSection = data.homeSection;
 export const dashboardHero = data.hero;
 export const dashboardTrendWindowLabel = data.trendWindowLabel;
-export const dashboardResearchMetrics = {
-  ...data.researchMetrics,
-  scholarlyProfiles: scholarlyProfiles.length,
-};
 export const dashboardSynchronizationModel: {
   authoritativeSources: DashboardSynchronizationSource[];
   excludedMetricTypes: ExcludedDashboardMetricType[];
