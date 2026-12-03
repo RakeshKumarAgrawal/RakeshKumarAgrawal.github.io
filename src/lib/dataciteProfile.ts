@@ -27,7 +27,7 @@ export type DataCiteProfile = {
 export const dataciteProfile: DataCiteProfile = {
   profileUrl: "https://commons.datacite.org/orcid.org/0009-0009-7113-5539",
   profileSummary:
-    "Applied AI researcher and enterprise technology leader working at the intersection of enterprise architecture, cloud-native engineering, and responsible AI. Public profile indicators are consolidated from DataCite Commons and linked scholarly identity platforms to preserve traceability across research outputs, open datasets, and professional impact.",
+    "Profile identity links are maintained for traceability across research outputs and open datasets. Current DataCite counts are unavailable; linked scholarly profiles report their own separately attributed metrics.",
   otherIdentifiers: [
     "ORCID: 0009-0009-7113-5539",
     "DataCite Commons Profile: commons.datacite.org/orcid.org/0009-0009-7113-5539",
@@ -39,10 +39,10 @@ export const dataciteProfile: DataCiteProfile = {
     { label: "IEEE DataPort", href: "https://ieee-dataport.org/" },
   ],
   researchMetrics: {
-    works: 37,
-    citations: 65,
-    views: 36,
-    downloads: 2,
+    works: null,
+    citations: null,
+    views: null,
+    downloads: null,
   },
   lastUpdated: "2026-07-22",
 };

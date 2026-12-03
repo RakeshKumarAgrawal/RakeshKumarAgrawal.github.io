@@ -19,6 +19,8 @@ export type DashboardMetricSource =
   | "dataciteCitations"
   | "scholarlyProfiles"
   | "dataciteDownloads"
+  | "webOfSciencePublicationsSnapshot"
+  | "googleScholarCitationsSnapshot"
   | "researchPublications"
   | "researchProjects"
   | "originalContributions"
@@ -63,7 +65,7 @@ export type DashboardFilterGroup =
 type DashboardMetricRecord = {
   id: string;
   title: string;
-  value?: number;
+  value?: number | null;
   description: string;
   icon: string;
   route: string;
@@ -288,7 +290,13 @@ const buildBreakdown = (metric: DashboardMetricRecord): DashboardMetricBreakdown
   return metric.breakdown.map((label) => ({ label, value: 0 }));
 };
 
-const computeMetricValue = (source: DashboardMetricSource): number | null => {
+const computeMetricValue = (metric: DashboardMetricRecord): number | null => {
+  const { source } = metric;
+
+  if (source === "webOfSciencePublicationsSnapshot" || source === "googleScholarCitationsSnapshot") {
+    return metric.value ?? null;
+  }
+
   if (source === "dataciteWorks") {
     return dataciteProfile.researchMetrics.works;
   }
@@ -384,7 +392,7 @@ export const dashboardSynchronizationModel: {
 };
 
 export const dashboardMetrics: DashboardMetric[] = data.metrics.map((metric) => {
-  const value = computeMetricValue(metric.source);
+  const value = computeMetricValue(metric);
   const breakdown = buildBreakdown(metric);
 
   return {

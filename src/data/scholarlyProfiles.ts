@@ -10,6 +10,28 @@ export type ScholarlyProfile = {
   latestActivityPlaceholder: string;
   relatedPublicationSlugs: string[];
   relatedDatasetTitles: string[];
+  citationSnapshot?: {
+    snapshotDate: string;
+    metrics: {
+      citations: { all: number; since2021: number };
+      hIndex: { all: number; since2021: number };
+      i10Index: { all: number; since2021: number };
+    };
+    yearlyCitations: Array<{ year: number; count: number }>;
+  };
+};
+
+export const googleScholarCitationSnapshot: NonNullable<ScholarlyProfile["citationSnapshot"]> = {
+  snapshotDate: "2026-12-02",
+  metrics: {
+    citations: { all: 93, since2021: 93 },
+    hIndex: { all: 6, since2021: 6 },
+    i10Index: { all: 6, since2021: 6 },
+  },
+  yearlyCitations: [
+    { year: 2025, count: 11 },
+    { year: 2026, count: 82 },
+  ],
 };
 
 export const scholarlyProfiles: ScholarlyProfile[] = [
@@ -48,9 +70,10 @@ export const scholarlyProfiles: ScholarlyProfile[] = [
     logoTone: "scholar",
     description: "Public citation profile indexing scholarly publications and citation impact.",
     researchFocus: "Citation visibility, publication discovery, and scholarly impact tracking.",
-    latestActivityPlaceholder: "Latest citation growth and indexed publication updates will be surfaced here.",
+    latestActivityPlaceholder: "Google Scholar profile metrics captured on December 2, 2026; counts are not live-synchronized.",
     relatedPublicationSlugs: ["biobrain-explainable-federated-ai", "digital-brain-it-operations-observability", "enterprise-intelligence-framework-reference"],
     relatedDatasetTitles: ["BQEB ForecastBench"],
+    citationSnapshot: googleScholarCitationSnapshot,
   },
   {
     id: "lens",

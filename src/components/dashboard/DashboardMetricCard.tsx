@@ -1,6 +1,3 @@
-"use client";
-
-import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   Award,
@@ -44,41 +41,8 @@ const iconMap = {
   calendar: CalendarDays,
 } as const;
 
-function CountUpValue({ value }: { value: number | null }) {
-  const [displayValue, setDisplayValue] = useState(0);
-
-  useEffect(() => {
-    if (value === null) {
-      return;
-    }
-
-    const duration = 900;
-    const start = performance.now();
-    let frame = 0;
-
-    const tick = (time: number) => {
-      const progress = Math.min((time - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setDisplayValue(Math.round(value * eased));
-
-      if (progress < 1) {
-        frame = requestAnimationFrame(tick);
-      }
-    };
-
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [value]);
-
-  if (value === null) {
-    return <>Not Available</>;
-  }
-
-  return <>{displayValue}</>;
-}
-
 export default function DashboardMetricCard({ metric, trendWindowLabel }: DashboardMetricCardProps) {
-  const Icon = useMemo(() => iconMap[metric.icon as keyof typeof iconMap] ?? Layers3, [metric.icon]);
+  const Icon = iconMap[metric.icon as keyof typeof iconMap] ?? Layers3;
 
   return (
     <Card className="h-full space-y-4 p-5 transition duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:bg-white/[0.07]">
@@ -89,7 +53,7 @@ export default function DashboardMetricCard({ metric, trendWindowLabel }: Dashbo
             {metric.display === "verified-platform-list" ? (
               <>{scholarlyProfiles.length} Verified Research Profiles</>
             ) : (
-              <CountUpValue value={metric.value} />
+              metric.value === null ? "Not Available" : metric.value
             )}
           </p>
         </div>
@@ -110,11 +74,13 @@ export default function DashboardMetricCard({ metric, trendWindowLabel }: Dashbo
               </li>
             ))}
           </ul>
-        ) : (
+        ) : metric.trend.length ? (
           <>
             <p className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-muted">{trendWindowLabel}</p>
             <MiniTrendChart values={metric.trend} />
           </>
+        ) : (
+          <p className="text-xs text-muted">{metric.footer ?? `Source snapshot: ${metric.lastUpdated}`}</p>
         )}
       </div>
 

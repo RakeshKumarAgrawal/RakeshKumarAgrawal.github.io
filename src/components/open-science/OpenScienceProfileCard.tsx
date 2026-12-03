@@ -20,6 +20,18 @@ const logoToneClass: Record<OpenScienceProfile["logoTone"], string> = {
 };
 
 export default function OpenScienceProfileCard({ profile }: OpenScienceProfileCardProps) {
+  const citationSnapshot = profile.citationSnapshot;
+  const citationMetrics = citationSnapshot
+    ? [
+        { label: "Citations", values: citationSnapshot.metrics.citations },
+        { label: "h-index", values: citationSnapshot.metrics.hIndex },
+        { label: "i10-index", values: citationSnapshot.metrics.i10Index },
+      ]
+    : [];
+  const maxCitationCount = citationSnapshot
+    ? Math.max(...citationSnapshot.yearlyCitations.map(({ count }) => count), 1)
+    : 1;
+
   return (
     <Card className="space-y-5 p-6">
       <div className="flex items-start gap-4">
@@ -42,8 +54,43 @@ export default function OpenScienceProfileCard({ profile }: OpenScienceProfileCa
       </div>
 
       <div className="space-y-3 rounded-2xl border border-dashed border-border/80 bg-background/40 p-4">
-        <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-muted">Latest Activity Placeholder</h4>
+        <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-muted">
+          {profile.citationSnapshot ? "Google Scholar snapshot" : "Latest Activity Placeholder"}
+        </h4>
         <p className="text-sm leading-7 text-muted">{profile.latestActivityPlaceholder}</p>
+        {profile.citationSnapshot ? (
+          <div className="space-y-4">
+            <p className="text-xs font-medium text-muted">
+              Source: Google Scholar · Snapshot: {profile.citationSnapshot.snapshotDate}
+            </p>
+            <div className="grid gap-3 sm:grid-cols-3">
+              {citationMetrics.map(({ label, values }) => (
+                <div key={label} className="rounded-xl border border-border/70 bg-surface/60 p-3">
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">{label}</p>
+                  <p className="mt-2 text-sm text-foreground">
+                    All: {values.all} · Since 2021: {values.since2021}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <div
+              className="space-y-2 rounded-xl border border-border/70 bg-surface/60 p-3"
+              role="img"
+              aria-label={`Google Scholar yearly citation graph snapshot: ${profile.citationSnapshot.yearlyCitations.map(({ year, count }) => `${year}: ${count}`).join(", ")}`}
+            >
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">Citations by year (visible profile graph)</p>
+              {profile.citationSnapshot.yearlyCitations.map(({ year, count }) => (
+                <div key={year} className="grid grid-cols-[3rem_1fr_2rem] items-center gap-2 text-xs text-muted">
+                  <span>{year}</span>
+                  <div className="h-2 overflow-hidden rounded-full bg-white/10">
+                    <div className="h-full rounded-full bg-primary" style={{ width: `${(count / maxCitationCount) * 100}%` }} />
+                  </div>
+                  <span className="text-right">{count}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : null}
       </div>
 
       <a

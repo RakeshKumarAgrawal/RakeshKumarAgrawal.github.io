@@ -283,4 +283,58 @@ describe("publications library", () => {
         "https://www.computer.org/publications/tech-news/community-voices/spotlight-rakesh-kumar-agrawal",
     });
   });
+
+  it("includes the verified LinkedIn article and newsletter editions once each", () => {
+    const records = [
+      {
+        slug: "linkedin-modern-tech-hiring-paradox",
+        url: "https://www.linkedin.com/pulse/modern-tech-hiring-paradox-you-need-experience-get-agrawal-phd-mba-bjd3e",
+        category: "Professional Articles",
+        date: "2026-11-19",
+      },
+      {
+        slug: "enterprise-ai-resilience-linkedin-newsletter-edition-11",
+        url: "https://www.linkedin.com/pulse/enterprise-ai-resilience-designing-autonomous-can-agrawal-phd-mba-zdy3c",
+        category: "Newsletter Editions",
+        date: "2026-10-26",
+      },
+      {
+        slug: "enterprise-agentops-linkedin-newsletter-edition-10",
+        url: "https://www.linkedin.com/pulse/enterprise-agentops-operating-autonomous-ai-systems-scale-agrawal-ye9dc",
+        category: "Newsletter Editions",
+        date: "2026-09-29",
+      },
+      {
+        slug: "enterprise-ai-native-architecture-linkedin-newsletter-edition-9",
+        url: "https://www.linkedin.com/pulse/enterprise-ai-native-architecture-designing-rakesh-agrawal-rigrc",
+        category: "Newsletter Editions",
+        date: "2026-08-31",
+      },
+      {
+        slug: "enterprise-ai-assurance-linkedin-newsletter-edition-7",
+        url: "https://www.linkedin.com/pulse/enterprise-ai-assurance-building-trustworthy-systems-scale-agrawal-mhdlc",
+        category: "Newsletter Editions",
+        date: "2026-07-27",
+      },
+      {
+        slug: "enterprise-ai-control-plane-linkedin-newsletter-edition-6",
+        url: "https://www.linkedin.com/pulse/enterprise-ai-control-plane-why-agent-governance-must-rakesh-agrawal-vajcc",
+        category: "Newsletter Editions",
+        date: "2026-07-20",
+      },
+    ];
+
+    for (const record of records) {
+      expect(findUniquePublication(record.slug)).toMatchObject({
+        articleUrl: record.url,
+        category: record.category,
+        publicationDate: record.date,
+        publication: record.category === "Professional Articles" ? "LinkedIn" : expect.stringContaining("Enterprise Intelligence Lab"),
+      });
+    }
+
+    expect(publicationsLibrary.filter((item) => records.some((record) => item.articleUrl === record.url))).toHaveLength(
+      records.length,
+    );
+  });
 });
